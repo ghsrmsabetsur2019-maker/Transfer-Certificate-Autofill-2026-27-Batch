@@ -91,8 +91,15 @@ input[type=text],select{height:5.4mm !important;margin-top:0 !important}
 .page>*{flex:0 0 auto}
 .page>table.r,.page>table.btab{flex:1 0 auto}
 }
-</style></head><body>
-<button class="print-btn" onclick="window.print()">Print Legal / Save PDF</button>
+</style>
+<style>
+@page{size:A4 portrait;margin:7mm 9mm 5mm 9mm}
+@media print{
+.page{width:236mm !important;height:350mm !important;zoom:0.81 !important;margin:0 !important}
+}
+</style>
+</head><body>
+<button class="print-btn" onclick="window.print()">Print A4 / Save PDF</button>
 <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="prev(event)">
 <div id="cam" class="no-print"><video id="vid" autoplay playsinline muted></video><div><button type="button" id="snap">Capture</button><button type="button" id="flip">Switch camera</button><button type="button" id="closeCam">Cancel</button></div></div>
 <div class="page">
