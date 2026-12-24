@@ -98,16 +98,7 @@ input[type=text],select{height:5.4mm !important;margin-top:0 !important}
 .page{width:236mm !important;height:350mm !important;zoom:0.81 !important;margin:0 !important}
 }
 </style>
-  <style>
-.page input[type=text], .page select {
-  height: 7mm !important;
-  line-height: 1.5 !important;
-  margin-top: -1.2mm !important;   /* keeps the form from growing much */
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-.page .p, .page .cc { overflow: visible !important; }
-</style>
+ 
 </head><body>
 <button class="print-btn" onclick="window.print()">Print A4 / Save PDF</button>
 <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="prev(event)">
@@ -237,6 +228,40 @@ function search(){
 }
 $('stsGo').onclick=search;
 [$('stsQ'),$('stsKey')].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')search();});});
+})();
+</script>
+  <style>
+.ptext { display:none; }
+@media screen {
+  .page input[type=text], .page select { height:7mm !important; line-height:1.4 !important; }
+}
+@media print {
+  .page input[type=text], .page select { display:none !important; }
+  .page .p, .page .cc { overflow:visible !important; }
+  .ptext {
+    display:block; min-height:5.4mm; line-height:1.25; white-space:nowrap; overflow:visible;
+    font-family:'Noto Sans Kannada','Liberation Serif',serif; font-weight:normal;
+  }
+}
+</style>
+<script>
+(function(){
+  function makePrintText(){
+    document.querySelectorAll('.page input[type=text], .page select').forEach(function(el){
+      var s = el.nextElementSibling;
+      if (!s || !s.classList.contains('ptext')) {
+        s = document.createElement('span');
+        s.className = 'ptext';
+        el.after(s);
+      }
+      s.textContent = el.tagName === 'SELECT'
+        ? (el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : '')
+        : el.value;
+      s.style.fontSize = el.style.fontSize || '13pt';
+      s.style.borderBottom = el.style.borderBottom;
+    });
+  }
+  window.addEventListener('beforeprint', makePrintText);
 })();
 </script>
 </body></html>
