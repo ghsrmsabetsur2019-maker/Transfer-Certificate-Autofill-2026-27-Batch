@@ -98,6 +98,16 @@ input[type=text],select{height:5.4mm !important;margin-top:0 !important}
 .page{width:236mm !important;height:350mm !important;zoom:0.81 !important;margin:0 !important}
 }
 </style>
+  <style>
+.page input[type=text], .page select {
+  height: 7mm !important;
+  line-height: 1.5 !important;
+  margin-top: -1.2mm !important;   /* keeps the form from growing much */
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.page .p, .page .cc { overflow: visible !important; }
+</style>
 </head><body>
 <button class="print-btn" onclick="window.print()">Print A4 / Save PDF</button>
 <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="prev(event)">
