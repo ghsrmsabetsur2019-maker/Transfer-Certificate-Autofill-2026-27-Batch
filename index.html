@@ -264,4 +264,18 @@ $('stsGo').onclick=search;
   window.addEventListener('beforeprint', makePrintText);
 })();
 </script>
+  <style>
+@media print {
+  /* lift values slightly off the line */
+  .ptext {
+    position: relative;
+    top: -0.8mm;
+    min-height: 4.8mm !important;
+    line-height: 1.2 !important;
+    padding-left: 1mm;
+  }
+  /* breathing space above each ruled line */
+  .page .cc { padding-bottom: 0.9mm !important; }
+}
+</style>
 </body></html>
