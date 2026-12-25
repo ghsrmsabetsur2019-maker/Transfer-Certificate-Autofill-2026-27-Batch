@@ -311,7 +311,7 @@ $('stsGo').onclick=search;
   .print-btn { border-radius:6px; padding:12px 28px; box-shadow:0 2px 6px rgba(33,145,80,.3); }
 }
 </style>
-  <!-- ===== MOBILE A4 PDF FIX: paste just above </body> ===== -->
+ <!-- ===== MOBILE A4 PDF FIX: paste just above </body> ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -349,7 +349,7 @@ var r1=row(desk,'For desktop');deskRow.replaceWith(r1);
 r1.after(row(btn,'For mobile'));
 
 btn.onclick=async function(){
-  var copy;btn.disabled=true;btn.textContent='Making PDF…';
+  var b=this,label=b.textContent,copy;b.disabled=true;b.textContent='Making PDF…';
   try{
     var page=document.querySelector('.page');
     copy=page.cloneNode(true);copy.classList.add('pdf');
@@ -393,9 +393,13 @@ btn.onclick=async function(){
     alert('Could not make the PDF. Check your internet connection and try again.\n'+err.message);
   }finally{
     if(copy)copy.remove();
-    btn.disabled=false;btn.textContent='Download A4 PDF (Mobile)';
+    b.disabled=false;b.textContent=label;
   }
 };
+/* desktop button makes the same A4 PDF */
+desk.removeAttribute('onclick');
+desk.textContent='Download A4 PDF';
+desk.onclick=btn.onclick;
 })();
 </script>
 <!-- ===== END MOBILE FIX ===== -->
